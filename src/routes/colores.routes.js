@@ -1,8 +1,15 @@
 import { Router } from "express";
-import { prueba } from "../controllers/colores.controllers.js";
+import {
+  prueba,
+  listarColores,
+  agregarColor,
+  eliminarColor,
+  editarColor,
+} from "../controllers/colores.controllers.js";
 
 const router = Router();
 
-router.route("/").get(prueba);
+router.route("/").get(listarColores).post(agregarColor);
+router.route("/:id").delete(eliminarColor).post(editarColor).put(editarColor);
 
 export default router;
