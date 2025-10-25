@@ -1,0 +1,25 @@
+import mongoose, { mongo } from "mongoose";
+import { Schema } from "mongoose";
+
+const coloresSchema = new Schema(
+  {
+    nombreColor: {
+      type: String,
+      minLength: 3,
+      maxLength: 12,
+      required: true,
+      unique: true,
+    },
+    codigo_hex: {
+      type: String,
+      match: /^#([0-9A-Fa-f]{3}){1,2}$/,
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+const Colores = mongoose.model("color", coloresSchema);
+
+export default Colores;
