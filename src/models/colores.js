@@ -13,6 +13,7 @@ const coloresSchema = new Schema(
     codigo_hex: {
       type: String,
       match: /^#([0-9A-Fa-f]{3}){1,2}$/,
+      unique: true,
     },
   },
   {
