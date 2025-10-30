@@ -13,11 +13,19 @@ const coloresSchema = new Schema(
     codigo_hex: {
       type: String,
       match: /^#([0-9A-Fa-f]{3}){1,2}$/,
-      unique: true,
+      // unique: true,
     },
   },
   {
     timestamps: true,
+  }
+);
+
+coloresSchema.index(
+  { codigo_hex: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { codigo_hex: { $exists: true, $ne: null } },
   }
 );
 

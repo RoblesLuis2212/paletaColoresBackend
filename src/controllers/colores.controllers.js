@@ -54,7 +54,7 @@ export const editarColor = async (req, res) => {
         .status(400)
         .json({ mensaje: "No se encontro el color buscado" });
     }
-    res.status(200).json({ mensaje: "Producto actualizado correctamente" });
+    res.status(200).json({ mensaje: "Color actualizado correctamente" });
   } catch (err) {
     console.error(err);
     res.status(500).json({ mensaje: "Ocurrio un error al editar el color" });
